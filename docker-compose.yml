@@ -1,0 +1,30 @@
+services:
+  allnisa-portal:
+    build: .
+    container_name: allnisa-portal
+    restart: unless-stopped
+    environment:
+      - NEXT_PUBLIC_SUPABASE_URL=${NEXT_PUBLIC_SUPABASE_URL}
+      - NEXT_PUBLIC_SUPABASE_ANON_KEY=${NEXT_PUBLIC_SUPABASE_ANON_KEY}
+      - N8N_WEBHOOK_SEND_MESSAGE=${N8N_WEBHOOK_SEND_MESSAGE}
+      - N8N_WEBHOOK_SET_MODE=${N8N_WEBHOOK_SET_MODE}
+    ports:
+      - "3000:3000" # Expose internally or loopback only if using proxy
+
+  caddy:
+    image: caddy:2-alpine
+    container_name: caddy
+    restart: unless-stopped
+    ports:
+      - "80:80"
+      - "443:443"
+    volumes:
+      - ./Caddyfile:/etc/caddy/Caddyfile
+      - caddy_data:/data
+      - caddy_config:/config
+    depends_on:
+      - allnisa-portal
+
+volumes:
+  caddy_data:
+  caddy_config:

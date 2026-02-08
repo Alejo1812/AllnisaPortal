@@ -1,0 +1,21 @@
+# Caddyfile for Allnisa Portal
+# Replace 'your-domain.com' with the actual domain.
+
+{
+    email your-email@example.com
+}
+
+your-domain.com {
+    reverse_proxy allnisa-portal:3000
+    
+    # Optional: Basic security headers
+    header {
+        Strict-Transport-Security "max-age=31536000; includeSubDomains; preload"
+        X-Content-Type-Options "nosniff"
+        X-Frame-Options "DENY"
+    }
+    
+    log {
+        output file /var/log/caddy/access.log
+    }
+}
