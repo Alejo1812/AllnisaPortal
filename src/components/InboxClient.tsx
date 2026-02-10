@@ -21,11 +21,10 @@ type Conversation = {
 interface InboxClientProps {
     conversations: Conversation[];
     userEmail: string;
-    userId: string;
     onLogout: () => void;
 }
 
-export default function InboxClient({ conversations, userEmail, userId, onLogout }: InboxClientProps) {
+export default function InboxClient({ conversations, userEmail, onLogout }: InboxClientProps) {
     const [searchQuery, setSearchQuery] = useState("");
     const [modeFilter, setModeFilter] = useState<"all" | "auto" | "human">("all");
     const [statusFilter, setStatusFilter] = useState<"all" | "pending" | "responded">("all");
@@ -40,10 +39,9 @@ export default function InboxClient({ conversations, userEmail, userId, onLogout
             if (!c.last_outbound_at) return true;
             return new Date(c.last_inbound_at) > new Date(c.last_outbound_at);
         }).length;
-        const myConversations = conversations.filter(c => c.taken_by_user_id === userId).length;
 
-        return { total, autoMode, humanMode, pending, myConversations };
-    }, [conversations, userId]);
+        return { total, autoMode, humanMode, pending };
+    }, [conversations]);
 
     // Filter conversations
     const filteredConversations = useMemo(() => {
@@ -141,15 +139,7 @@ export default function InboxClient({ conversations, userEmail, userId, onLogout
                     </div>
                 </div>
 
-                <div className={styles.metricCard}>
-                    <div className={styles.metricIcon} style={{ background: 'linear-gradient(135deg, #8b5cf6, #ec4899)' }}>
-                        <Clock size={20} />
-                    </div>
-                    <div className={styles.metricInfo}>
-                        <span className={styles.metricValue}>{metrics.myConversations}</span>
-                        <span className={styles.metricLabel}>Mis chats</span>
-                    </div>
-                </div>
+
             </div>
 
             {/* Search and Filters */}

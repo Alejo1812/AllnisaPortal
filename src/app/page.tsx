@@ -33,7 +33,6 @@ export default async function InboxPage() {
     <InboxClient
       conversations={conversations || []}
       userEmail={user.email || ""}
-      userId={user.id}
       onLogout={logout}
     />
   );
